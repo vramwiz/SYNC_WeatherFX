@@ -96,10 +96,10 @@ try {
         $pluginName = $tempPlugin
         'README.md' = $tempReadme
         'LICENSE' = Join-Path $projectDir 'LICENSE'
-        'THIRD_PARTY_NOTICES.md' = $tempNotices
+        'COMPONENT_NOTICES.md' = $tempNotices
     }
     # 開発用と配布用で同じライセンス配置を使用する。
-    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'THIRD_PARTY_NOTICES.md'))
+    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'COMPONENT_NOTICES.md'))
     [IO.File]::WriteAllText($tempNotices, $notices, [Text.UTF8Encoding]::new($false))
     # ルートREADMEを配布用にも使用する。画像はソース公開先を参照し、ZIP内の不足リンクを避ける。
     $readme = [IO.File]::ReadAllText((Join-Path $projectDir 'README.md'))

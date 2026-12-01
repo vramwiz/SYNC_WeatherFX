@@ -25,7 +25,7 @@ SYNC_WeatherFX/
   SYNC_WeatherFX.auf2
   README.md
   LICENSE
-  THIRD_PARTY_NOTICES.md
+  COMPONENT_NOTICES.md
 ```
 
 同梱READMEはプロジェクトルートの`README.md`から生成します。画像・GIFのリンクはGitHubのソース公開先を参照します。JSONのアンインストール対象は製品専用の`SYNC_WeatherFX`フォルダー1件です。

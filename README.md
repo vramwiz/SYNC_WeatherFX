@@ -8,7 +8,7 @@ AviUtl2用の統合型天気演出プラグインです。グループ名は `SY
 2. `SYNC_WeatherFX.zip`を展開し、中の`SYNC_WeatherFX`フォルダーをAviUtl2の`Plugin`フォルダーへコピーします。標準の配置先は`C:\ProgramData\aviutl2\Plugin\SYNC_WeatherFX`です。
 3. AviUtl2を起動し、「SYNC」グループの「天気演出」を追加します。
 
-更新時は同じ場所へ上書きします。本体と一緒にREADME・LICENSE・THIRD_PARTY_NOTICES.mdも配置してください。アンインストール時はAviUtl2を終了して、製品専用の`SYNC_WeatherFX`フォルダーを削除します。
+更新時は同じ場所へ上書きします。本体と一緒にREADME・LICENSE・COMPONENT_NOTICES.mdも配置してください。アンインストール時はAviUtl2を終了して、製品専用の`SYNC_WeatherFX`フォルダーを削除します。
 
 ## 統合天気（既定）
 
@@ -80,7 +80,7 @@ AviUtl2用の統合型天気演出プラグインです。グループ名は `SY
 
 ## ライセンス・ソース
 
-本体と自作のDelphi用SDKはGPL-3.0-onlyです。[LICENSE](LICENSE) と、共通基盤の由来を記した [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を同梱しています。
+本体と自作のDelphi用SDKはGPL-3.0-onlyです。[LICENSE](LICENSE) と、共通基盤の由来を記した [COMPONENT_NOTICES.md](COMPONENT_NOTICES.md) を同梱しています。
 
 Copyright (c) 2026 VRAMの魔術師
 
