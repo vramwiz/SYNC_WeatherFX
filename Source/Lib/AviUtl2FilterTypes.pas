@@ -2,9 +2,7 @@
 
 // Copyright (c) 2026 VRAMの魔術師
 // SPDX-License-Identifier: GPL-3.0-only
-// SDK declarations: Copyright (c) 2025 Kenkun; see ThirdParty/LICENSE.AviUtl2-SDK.txt (MIT).
-
-// AviUtl2 フィルタープラグイン登録に必要な最小ABI定義。
+// 自作のDelphi用SDK。AviUtl2フィルタープラグイン登録に必要な最小ABI定義。
 
 {$ALIGN 8}
 

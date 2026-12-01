@@ -26,10 +26,8 @@ SYNC_WeatherFX/
   README.md
   LICENSE
   THIRD_PARTY_NOTICES.md
-  ThirdParty/
-    LICENSE.AviUtl2-SDK.txt
 ```
 
-同梱READMEはプロジェクトルートの`README.md`から生成します。画像・GIFのリンクはGitHubのソース公開先を参照します。本体と同じ5ファイルをJSONのアンインストール対象へ登録します。
+同梱READMEはプロジェクトルートの`README.md`から生成します。画像・GIFのリンクはGitHubのソース公開先を参照します。JSONのアンインストール対象は製品専用の`SYNC_WeatherFX`フォルダー1件です。
 
 バッチはビルドやアプリの起動、GitHubへの公開を行いません。作成後はZIPの内容・本体のバージョン・JSONの公開日を確認し、GitHubリリースのタグを`v1.0.0`に合わせてZIPとJSONを公開します。

@@ -8,6 +8,13 @@
 - 新規配置は「晴れ」。17種類の天気プリセットを「設定を反映」で一括適用し、各現象は折りたたみグループから独立して調整する。
 - 現在の機能は `README.md`、仕様は `docs/SPECIFICATION.md` を参照する。AquaFX 固有の仕様と過去の検査記録は持ち込まない。
 
+## 自作SDKの表記整理（2026-12-01）
+
+- ユーザーから、Delphi用SDKは自作であり第三者SDKの利用ではないと確認を受けた。ソースのKenkun/MIT表記と、README・ライセンス案内の第三者SDK利用という記載を削除した。本体と自作SDKのGPL-3.0-onlyは維持する。
+- SDK用ライセンスフォルダーを削除し、今後のZIP同梱対象からも除外した。共通基盤の由来を説明する `THIRD_PARTY_NOTICES.md` は残す。カタログとZIP作成処理のアンインストール対象は製品専用フォルダー1件へ揃え、新旧ZIPの両方に対応する。
+- ユーザー指定により既存リリースの本体・ZIP・バージョン・公開日・本体ハッシュは更新しない。ビルド・再配布は行わず、文書・ソースコメント・配布設定の整理だけをコミット対象にする。既存の `SYNC_WeatherFX.dproj` の作業変更は含めない。
+- SDKのコメントを除いたコード一致、PowerShellの構文、JSONの専用フォルダー指定、リリース情報と既存ZIPのSHA-256不変、UTF-8 BOM/CRLF、差分の空白検査を確認した。
+
 ## プリセットへの一本化・虹・オーロラ・真夏（2026-11-23）
 
 - 「スタイル」「描画方式」と「個別演出（従来）」の登録を廃止し、描画は天気設定の一本にした。従来14プリセットの選択値と統合天気の保存項目名を維持し、末尾に「虹」「オーロラ」「真夏」を追加した。「設定を反映」は40数値と2チェックを対象に保存し、シードを維持する。旧版で個別演出を使った箇所は新しい項目で設定し直す。
@@ -83,9 +90,9 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 - `Source/Common/WeatherFX_Particles.pas`: 雨・雪・星・流れ星の時刻評価。
 - `Source/Common/WeatherFX_Raster.pas` / `WeatherFX_Math.pas`: RGBA合成、有限図形、固定ハッシュと連続ノイズ。
 - `Tests/WeatherFX_RenderTests.dpr`: 本番AUF2の検査用EXE。`Tests/run_tests.ps1` でビルド・実行し、`-Benchmark` で1080pの参考計測も行う。
-- `Source/Lib/AviUtl2FilterTypes.pas`: コピー元と同一の SDK 型・ABI 定義。
+- `Source/Lib/AviUtl2FilterTypes.pas`: 自作のDelphi用SDKの型・ABI定義。
 - `Source/Lib/FilterTable/PluginFilterTable.pas`: コピー元と同一のフィルターテーブル・項目登録処理。
-- `ThirdParty/LICENSE.AviUtl2-SDK.txt` / `LICENSE`: コピー元と同一のライセンス全文。
+- `LICENSE`: 本体と自作SDKのGPL-3.0-onlyのライセンス全文。
 - `setup`: WeatherFX用のZIP作成バッチ・PowerShell・公開カタログJSON。手順は `setup/README.md`。
 
 ## コメント・分割・文字コード

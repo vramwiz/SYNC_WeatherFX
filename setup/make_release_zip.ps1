@@ -97,7 +97,6 @@ try {
         'README.md' = $tempReadme
         'LICENSE' = Join-Path $projectDir 'LICENSE'
         'THIRD_PARTY_NOTICES.md' = $tempNotices
-        'ThirdParty/LICENSE.AviUtl2-SDK.txt' = Join-Path $projectDir 'ThirdParty\LICENSE.AviUtl2-SDK.txt'
     }
     # 開発用と配布用で同じライセンス配置を使用する。
     $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'THIRD_PARTY_NOTICES.md'))
@@ -109,14 +108,11 @@ try {
     foreach ($file in $packageFiles.Values) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Package file not found: $file" }
     }
-    # インストールした全ファイルをアンインストールでき、他の場所を消さないことを確認する。
-    $expectedPaths = @($packageFiles.Keys | ForEach-Object { "{pluginsDir}/$packageName/$_" })
+    # 新旧の配布物を同じ製品専用フォルダーだけでアンインストールする。
     $deleteEntries = @($entry.installer.uninstall)
-    $deletePaths = @($deleteEntries | Where-Object action -ceq 'delete' | ForEach-Object path)
-    if ($deleteEntries.Count -ne $expectedPaths.Count -or $deletePaths.Count -ne $expectedPaths.Count -or
-        @($deletePaths | Select-Object -Unique).Count -ne $expectedPaths.Count -or
-        @(Compare-Object $expectedPaths $deletePaths -CaseSensitive).Count -ne 0) {
-        throw 'The catalog uninstall paths must list every packaged file exactly once.'
+    if ($deleteEntries.Count -ne 1 -or $deleteEntries[0].action -cne 'delete' -or
+        $deleteEntries[0].path -cne "{pluginsDir}/$packageName") {
+        throw 'The catalog must uninstall only the dedicated plugin directory.'
     }
     $zip = [IO.Compression.ZipFile]::Open($tempZip, [IO.Compression.ZipArchiveMode]::Create)
     try {
